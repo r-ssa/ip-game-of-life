@@ -1,12 +1,16 @@
 import random
 
-def valores_grid(xCells,yCells):
-            grid=[]
-            for i in range(xCells):
-                        n=xCells
+def valor_grid(xCells, yCells):
+    grid = []
+    
+    for i in range(yCells): #cria a linha xcells vezes
+
+        lin = []  #linha da grelha
+        
+        for j in range(xCells):
             
-                        lin= random.sample(range(1,100),n)            
-                        print(lin)
-            for j in range(yCells):
-                        grid.append(lin)
-                        print(grid)    
+            lin.append(random.randint(1, 100))
+        
+        grid.append(lin)
+
+    return grid    
