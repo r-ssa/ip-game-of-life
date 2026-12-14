@@ -1,11 +1,9 @@
+#BIBLIOTECAS
+
 import random,turtle
-import desenhar_grid
-
+import desenhar_grid # type: ignore
+import valores_grid # type: ignore
 opcao = -1
-
-
-
-
 
 #MENU
 
@@ -26,22 +24,10 @@ while opcao != 0:
         altura = yCells * dCell #Altura da janela
         largura = xCells * dCell #Largura da janela
 
-#valores da grid
-        grid=[]
-        for j in range(yCells):
-            
-            lin = []
-            
-            for i in range(xCells):
-                
-                valor = random.randint(1,100)
-                
-                lin.append(valor)
-                
-            grid.append(lin)
-                       
-            
-            
+        #valores da grid
+        
+        grid = valores_grid.valor_grid(xCells,yCells)
+                          
         #print(grid)
         
         print("inicio da grelha")
@@ -74,6 +60,8 @@ while opcao != 0:
                 y=0+(dCell*j)
                 if grid[i][j]>50:
                     desenhar_grid.draw_square(dCell,x,y)
+                else:
+                    print('erro')
                     
         screen.update()
         turtle.mainloop()        
