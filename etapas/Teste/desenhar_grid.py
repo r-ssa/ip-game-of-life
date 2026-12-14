@@ -14,6 +14,8 @@ def draw_square(dCell,x,y):
         turtle.right(90)
     turtle.end_fill()
 
+    return
+
 def desenhar_grid(xCells,yCells,dCell):
         
         altura = yCells * dCell #Altura da janela
@@ -24,13 +26,15 @@ def desenhar_grid(xCells,yCells,dCell):
                     
         for x in range(xCells + 1):
                 turtle.up()
-                turtle.goto(x*dCell, 0)
+                turtle.goto(x*dCell, 0) #posição inicial da linha vertical #Vai para a direita do referencial na posição x*dCell e na posição y=0
                 turtle.down()
-                turtle.goto(x*dCell, altura)
+                turtle.goto(x*dCell, altura) #desenha a linha vertical até a altura da janela #vai para cima na posição x e na posição y=altura da janela
 
         for y in range(yCells + 1):
                 turtle.up()
-                turtle.goto(0, y*dCell)
+                turtle.goto(0, y*dCell) #posição inicial da linha horizontal #Vai para cima do referencial na posição y*dCell e na posição x=0
                 turtle.down()
-                turtle.goto(largura, y*dCell)            
+                turtle.goto(largura, y*dCell) #desenha a linha horizontal até a largura da janela #vai para a direita na posição y e na posição x=largura da janela
+
+        return
 
