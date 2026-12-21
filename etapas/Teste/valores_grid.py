@@ -9,7 +9,7 @@ def valor_grid(xCells, yCells):
         
         for j in range(xCells):
             
-            lin.append(random.randint(1, 100))
+            lin.append(random.randint(0, 1))
         
         grid.append(lin)
 
