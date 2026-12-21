@@ -1,8 +1,8 @@
 #BIBLIOTECAS
 
 import random,turtle
-import desenhar_grid # type: ignore
-import valores_grid # type: ignore
+import desenhar_grid
+import valores_grid
 opcao = -1
 
 #MENU
@@ -13,13 +13,13 @@ while opcao != 0:
     opcao = int(input("Escolha uma opção: "))
 
     if opcao == 1:
-        xCells = 10
-        yCells = 10
-        dCell = 40
-        #while xCells <= 0 or yCells <= 0 or dCell <= 0:
-            #xCells = int(input("Indique a largura da grelha (nº de células): "))
-            #yCells = int(input("Indique a altura da grelha (nº de células): "))
-            #dCell = int(input("Indique o tamanho da célula (em píxeis): "))
+        xCells = 0
+        yCells = 0
+        dCell = 0
+        while xCells <= 0 or yCells <= 0 or dCell <= 0:
+            xCells = int(input("Indique a largura da grelha (nº de células): "))
+            yCells = int(input("Indique a altura da grelha (nº de células): "))
+            dCell = int(input("Indique o tamanho da célula (em píxeis): "))
 
         altura = yCells * dCell #Altura da janela
         largura = xCells * dCell #Largura da janela
@@ -45,7 +45,7 @@ while opcao != 0:
         input("Pressione ENTER para confirmar")
         
         screen=turtle.Screen()
-        turtle.setup(altura+30,largura+30)#largura + 30, altura + 30
+        turtle.setup(largura+30,altura+30)#largura + 30, altura + 30
         turtle.setworldcoordinates(0, 0, largura, altura) #Origem no canto superior esquerdo
         turtle.title("Conway's Game of Life")
         turtle.hideturtle()
@@ -54,14 +54,13 @@ while opcao != 0:
         
         desenhar_grid.desenhar_grid(xCells,yCells,dCell)
         
-        for i in range(len(grid)):
-            for j in range(len(grid)):
-                x=0+(dCell*i)
-                y=0+(dCell*j)
-                if grid[i][j]>50:
-                    desenhar_grid.draw_square(dCell,x,y)
-                else:
-                    print('erro')
+        for i in range(yCells):          # linhas (cada lista)
+            for j in range(xCells):      # columns (valor em cada lista)
+                x = j * dCell
+                y = altura - i * dCell   # primeira linha
+                if grid[i][j] == 1:
+                    desenhar_grid.draw_square(dCell, x, y)        
+        
                     
         screen.update()
         turtle.mainloop()        
