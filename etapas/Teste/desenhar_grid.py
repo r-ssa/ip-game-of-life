@@ -1,5 +1,6 @@
 import turtle
 
+
 def draw_square(dCell,x,y):
     
     turtle.penup()
@@ -11,7 +12,7 @@ def draw_square(dCell,x,y):
     turtle.begin_fill()
     for i in range(4):
         turtle.forward(dCell)
-        turtle.right(90)
+        turtle.left(90)    ##ESTAVA RIGHT AQUI mudei pa left pq vamos pa cima nao pa baixo
     turtle.end_fill()
 
     return
@@ -53,4 +54,3 @@ def desenhar_gridk(xCells,yCells,dCell):
                 turtle.goto(largura, y*dCell)        
         
         return
-
