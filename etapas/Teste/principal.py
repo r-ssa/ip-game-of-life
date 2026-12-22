@@ -52,7 +52,7 @@ while opcao != 0:
         turtle.speed(0)
         turtle.tracer(0,0)        
         
-        desenhar_grid.desenhar_grid(xCells,yCells,dCell)
+        desenhar_grid.desenhar_gridk(xCells,yCells,dCell)
         
         for i in range(yCells):          # linhas (cada lista)
             for j in range(xCells):      # columns (valor em cada lista)
