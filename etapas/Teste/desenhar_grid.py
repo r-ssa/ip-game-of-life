@@ -16,7 +16,7 @@ def draw_square(dCell,x,y):
 
     return
 
-def desenhar_grid(xCells,yCells,dCell):
+def desenhar_gridk(xCells,yCells,dCell):
         
         altura = yCells * dCell #Altura da janela
         largura = xCells * dCell #Largura da janela           
