@@ -15,7 +15,6 @@ def draw_square(dCell,x,y):
         turtle.left(90)    ##ESTAVA RIGHT AQUI mudei pa left pq vamos pa cima nao pa baixo
     turtle.end_fill()
 
-    return
 
 def desenhar_gridk(xCells,yCells,dCell):
         
@@ -52,5 +51,3 @@ def desenhar_gridk(xCells,yCells,dCell):
                 turtle.goto(0, y*dCell)
                 turtle.down()
                 turtle.goto(largura, y*dCell)        
-        
-        return
