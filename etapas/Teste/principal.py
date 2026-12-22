@@ -1,11 +1,17 @@
+#Principal novo
+
 #BIBLIOTECAS
 
-import random,turtle
+import time
+import turtle
+
 import desenhar_grid
+import REGRAS
 import valores_grid
-opcao = -1
 
 #MENU
+
+opcao = -1
 
 while opcao != 0:
     print("1 - Abrir janela de simulação")
@@ -21,6 +27,8 @@ while opcao != 0:
             yCells = int(input("Indique a altura da grelha (nº de células): "))
             dCell = int(input("Indique o tamanho da célula (em píxeis): "))
 
+        geracoes=int(input("Indique o número de gerações a simular: ")) #O utilizador escolhe o numero de gerações a simular
+
         altura = yCells * dCell #Altura da janela
         largura = xCells * dCell #Largura da janela
 
@@ -28,21 +36,17 @@ while opcao != 0:
         
         grid = valores_grid.valor_grid(xCells,yCells)
                           
-        #print(grid)
+        print("Início da grelha")
         
-        print("inicio da grelha")
-        
-        for lin in grid:
+        for lin in range(yCells-1,-1,-1): #print da grelha de baixo para cima, para coincidir com a posição das células na janela #a linha 0 exite a ultima linha é sempre yCells-1
             
-            print(lin)
-            
-        print(len(grid))
+            print(grid[lin])
         
-        print(grid[0][0])
-        
-        print("fim da grelha")
+        print("Fim da grelha")
         
         input("Pressione ENTER para confirmar")
+
+        #Ecra de simulação
         
         screen=turtle.Screen()
         turtle.setup(largura+30,altura+30)#largura + 30, altura + 30
@@ -51,18 +55,25 @@ while opcao != 0:
         turtle.hideturtle()
         turtle.speed(0)
         turtle.tracer(0,0)        
+
+        #Desenhar a grelha
         
-        desenhar_grid.desenhar_gridk(xCells,yCells,dCell)
-        
-        for i in range(yCells):          # linhas (cada lista)
-            for j in range(xCells):      # columns (valor em cada lista)
-                x = j * dCell
-                y = altura - i * dCell   # primeira linha
-                if grid[i][j] == 1:
-                    desenhar_grid.draw_square(dCell, x, y)        
-        
-                    
-        screen.update()
+        for n in range(geracoes):
+            turtle.clear()
+            desenhar_grid.desenhar_gridk(xCells,yCells,dCell)
+
+            for i in range(yCells):
+                for j in range(xCells):
+                    if grid[i][j]==1:
+                        x=j*dCell
+                        y=i*dCell
+                        desenhar_grid.draw_square(dCell,x,y)
+
+            screen.update()    
+            grid=REGRAS.proxima_geracao(grid,xCells,yCells)
+            time.sleep(0.2)
+
+
         turtle.mainloop()        
     
     elif opcao != 0:
