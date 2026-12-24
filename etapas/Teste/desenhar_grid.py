@@ -1,14 +1,14 @@
 import turtle
 
 
-def draw_square(dCell,x,y):
+def draw_square(dCell,x,y,cor):
     
     turtle.penup()
     turtle.goto(x,y)
     turtle.pendown()
     
     turtle.speed(0)
-    turtle.fillcolor('black')
+    turtle.fillcolor(cor)
     turtle.begin_fill()
     for i in range(4):
         turtle.forward(dCell)
