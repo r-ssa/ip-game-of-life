@@ -55,10 +55,8 @@ while opcao != 0:
                                 
                 print("Início da grelha")
                 
-                for lin in range(yCells-1,-1,-1): #print da grelha de baixo para cima, para coincidir com a posição das células na janela #a linha 0 exite a ultima linha é sempre yCells-1
-                    
+                for lin in range(yCells-1,-1,-1): #print da grelha de baixo para cima, para coincidir com a posição das células na janela #a linha 0 exite a ultima linha é sempre yCells-1 
                     print(grid[lin])
-                
                 
                 print("Fim da grelha")
 
@@ -66,10 +64,15 @@ while opcao != 0:
                 
                 input("Pressione ENTER para confirmar")
 
-                #Ecra de simulação
+                #Ecrã de simulação
                 
+                turtle.Turtle._screen = None            #esquece a janela antiga
+                turtle.TurtleScreen._RUNNING = True     #diz ao turtle que pode voltar a desenhar
+
+
                 screen=turtle.Screen()
                 turtle.setup(largura+30,altura+30)#largura + 30, altura + 30
+                turtle.screensize(largura,altura)
                 turtle.setworldcoordinates(0, 0, largura, altura) #Origem no canto superior esquerdo
                 turtle.title("Conway's Game of Life")
                 turtle.hideturtle()
@@ -78,37 +81,42 @@ while opcao != 0:
 
                 #Desenhar a grelha
                 
+                antiga=grid
+
                 for n in range(geracoes):
                     turtle.clear()
                     desenhar_grid.desenhar_gridk(xCells,yCells,dCell)
 
                     for i in range(yCells):
                         for j in range(xCells):
+                            x=j*dCell
+                            y=i*dCell
                             if grid[i][j]==1:
-                                x=j*dCell
-                                y=i*dCell
-                                desenhar_grid.draw_square(dCell,x,y)
-
-                    screen.update()    
+                                desenhar_grid.draw_square(dCell,x,y,'black')
+                            elif antiga[i][j]==1:
+                                desenhar_grid.draw_square(dCell,x,y,'gray85')
+                            
+                    screen.update()
+                    antiga=grid    
                     grid=REGRAS.proxima_geracao(grid,xCells,yCells)
                     time.sleep(0.2)
 
+                turtle.done()        
 
-                turtle.mainloop()        
+                #Gravar simulação
 
-                op=str(input('Deseja gravar esta simulação? (sim ou nao)'))
-                opf=op.lower()
+                op=-2
 
-                if opf=='sim':
+                while op!='sim' and op!='nao':
+                    op=input('Deseja gravar esta simulação? (sim ou nao) ').lower()
 
-                    nome_ficheiro=str(input('Qual o nome que deseja dar ao ficheiro?'))
-                    ficheiros.criar_ficheiro(dados,nome_ficheiro)
+                    if op=='sim':
+                        nome_ficheiro=str(input('Qual o nome que deseja dar ao ficheiro?'))
+                        ficheiros.criar_ficheiro(dados,nome_ficheiro)
 
-                elif opf=='nao':
-                    opcao=-1
-
-                else:
-                    print('Opção inválida')
+                    elif op=='nao':
+                        opcao=-1
+                dados=[]                    
 
             else:
                 print('Valores inválidos')
@@ -142,6 +150,9 @@ while opcao != 0:
 
             #Ecra de simulação
             
+            turtle.Turtle._screen = None
+            turtle.TurtleScreen._RUNNING = True
+
             screen=turtle.Screen()
             turtle.setup(largura+30,altura+30)#largura + 30, altura + 30
             turtle.setworldcoordinates(0, 0, largura, altura) #Origem no canto superior esquerdo
@@ -181,6 +192,6 @@ while opcao != 0:
     elif opcao!=0:
         print("Opção inválida.")
         
-if opcao==0:
+    if opcao==0:
     
-    print('Fim')
+        print('Fim')
