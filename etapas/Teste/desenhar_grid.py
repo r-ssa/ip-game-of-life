@@ -1,53 +1,37 @@
-import turtle
+import turtle #para desenhar
 
 
-def draw_square(dCell,x,y,cor):
+def draw_square(dCell,x,y,cor): #desenha um quadrado, x e y sao o canto de baixo a esquerda
     
-    turtle.penup()
-    turtle.goto(x,y)
-    turtle.pendown()
+    turtle.penup() #levanta a caneta para nao riscar
+    turtle.goto(x,y) #vai para o canto do quadrado
+    turtle.pendown() #baixa a caneta
     
-    turtle.speed(0)
-    turtle.fillcolor(cor)
-    turtle.begin_fill()
-    for i in range(4):
-        turtle.forward(dCell)
+    turtle.speed(0) #velocidade maxima
+    turtle.fillcolor(cor) #cor de dentro
+    turtle.begin_fill() #comeca a pintar
+    for i in range(4): #4 lados
+        turtle.forward(dCell) #faz um lado
         turtle.left(90)    ##ESTAVA RIGHT AQUI mudei pa left pq vamos pa cima nao pa baixo
-    turtle.end_fill()
+    turtle.end_fill() #acaba de pintar
 
 
-def desenhar_gridk(xCells,yCells,dCell):
-        
-        altura = yCells * dCell #Altura da janela
-        largura = xCells * dCell #Largura da janela           
-            
-        turtle.pencolor('black')
-        turtle.pensize(2)
-                    
-        if xCells==yCells:
-        
-            for x in range(xCells + 1):
-                turtle.up()
-                turtle.goto(x*dCell, 0) #posição inicial da linha vertical #Vai para a direita do referencial na posição x*dCell e na posição y=0
-                turtle.down()
-                turtle.goto(x*dCell, altura) #desenha a linha vertical até a altura da janela #vai para cima na posição x e na posição y=altura da janela
+def desenhar_gridk(xCells,yCells,dCell): #desenha as linhas da grelha
 
-            for y in range(yCells + 1):
-                turtle.up()
-                turtle.goto(0, y*dCell) #posição inicial da linha horizontal #Vai para cima do referencial na posição y*dCell e na posição x=0
-                turtle.down()
-                turtle.goto(largura, y*dCell) #desenha a linha horizontal até a largura da janela #vai para a direita na posição y e na posição x=largura da janela
+    altura = yCells * dCell #altura da grelha
+    largura = xCells * dCell #largura da grelha
 
-        else:
-            
-            for x in range(xCells + 1):
-                turtle.up()
-                turtle.goto(x*dCell, 0)
-                turtle.down()
-                turtle.goto(x*dCell, altura)
+    turtle.pencolor('black') #linhas pretas
+    turtle.pensize(2) #grossura da linha
 
-            for y in range(yCells + 1):
-                turtle.up()
-                turtle.goto(0, y*dCell)
-                turtle.down()
-                turtle.goto(largura, y*dCell)        
+    for x in range(xCells + 1): #linhas verticais, eh +1 para fechar a grelha
+        turtle.up() #levanta a caneta
+        turtle.goto(x*dCell, 0) #vai para baixo
+        turtle.down() #baixa a caneta
+        turtle.goto(x*dCell, altura) #risca ate la acima
+
+    for y in range(yCells + 1): #linhas horizontais
+        turtle.up() #levanta a caneta
+        turtle.goto(0, y*dCell) #vai para a esquerda
+        turtle.down() #baixa a caneta
+        turtle.goto(largura, y*dCell) #risca ate a direita
